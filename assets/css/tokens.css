@@ -1,0 +1,122 @@
+/* ============================================================================
+   Chicago Motor Cars — Concept 4
+   TOKENS: the single source of truth for colour, type scale and spacing.
+   Nothing in main.css may introduce a raw value that is not defined here.
+
+   THE GROUND IS SAMPLED, NOT CHOSEN.
+   Every neutral below was measured off assets/img/cmc-rimac-nevera.jpg —
+   Chicago Motor Cars' own frame of their own car, read off their own image
+   CDN. The page's ground IS that photograph's floor, which is why the hero
+   has no visible frame edge: the room continues past the picture.
+
+     top-left sweep   #949494      floor left     #B4B6B3
+     top centre       #CACBCD      floor centre   #D1D1D1
+     top right        #BCBCBC      floor right    #C3C5C4
+     bottom row avg   #C6C7C5   <- --floor-0
+     ceiling (film)   #1A171E   <- --room
+   ========================================================================= */
+
+:root {
+
+  /* --- GROUND ------------------------------------------------------------
+     Two grounds only, and the page changes between them exactly once.
+     FLOOR carries the collection; ROOM carries the company.               */
+  --floor-0:      #C6C7C5;   /* the hero's own bottom edge — the seam tone */
+  --floor-1:      #D5D5D3;   /* the floor receding into light               */
+  --room:         #14131A;   /* sampled from the film's ceiling            */
+  --room-deep:    #0D0C11;
+
+  /* --- INK ---------------------------------------------------------------
+     Two text ranks on the floor, two on the room. There is no third: a
+     0.50 alpha ink measured 3.13:1 on --floor-1 and was cut rather than
+     shipped as a "micro-label" colour.                                    */
+  --ink:          #16171A;
+  --ink-2:        rgba(22, 23, 26, 0.66);
+  --rule:         rgba(22, 23, 26, 0.20);
+  --rule-strong:  rgba(22, 23, 26, 0.55);   /* 3.57:1 on --floor-1 — a UI boundary, so it clears 3:1 */
+
+  --paper:        #F2F1EE;
+  --paper-2:      rgba(242, 241, 238, 0.68);
+  --rule-inv:     rgba(242, 241, 238, 0.20);
+  --rule-inv-2:   rgba(242, 241, 238, 0.42);   /* 3.0:1 on --room — a UI boundary on the dark ground */
+
+  /* --- ACCENT ------------------------------------------------------------
+     #CB141D is Chicago Motor Cars' own red, carried through under the
+     REDESIGN mandate and NOT desaturated. It measures 3.40:1 on --floor-0,
+     so it is a fill and a mark — never text below 24px.                   */
+  --red:          #CB141D;
+  --red-ink:      #A50F17;   /* red darkened for large type only: 5.9:1    */
+
+  /* --- TYPE --------------------------------------------------------------
+     Three voices, three jobs.
+       Newsreader     display — the object's name, the page's claims.
+                      Chosen over a didone: this system has a recorded
+                      failure of Bodoni Moda below 40px, and Newsreader is
+                      the recorded survivor of the same test.
+       IBM Plex Sans  body — sustained reading.
+       IBM Plex Mono  data, labels, plates. Fixed advance width is the only
+                      way a column of prices scans as a ledger.           */
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body:    "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  --t-micro:      0.875rem;                                   /* 14px FLOOR */
+  --t-small:      clamp(0.9375rem, 0.20vw + 0.90rem, 1rem);
+  --t-body:       clamp(1rem, 0.28vw + 0.95rem, 1.0625rem);
+  --t-lede:       clamp(1.125rem, 0.5vw + 0.97rem, 1.3125rem);
+  --t-h3:         clamp(1.25rem, 0.9vw + 1.02rem, 1.625rem);
+  --t-h2:         clamp(1.75rem, 2.2vw + 1.2rem, 2.875rem);
+  --t-display:    clamp(2.5rem, 4.4vw + 0.72rem, 4.5rem);
+  --t-numeral:    clamp(6.5rem, 11vw + 0.5rem, 12rem);
+
+  --lh-display:   1.04;
+  --lh-h2:        1.12;
+  --lh-body:      1.62;
+  --lh-lede:      1.48;
+  --lh-mono:      1.25;
+
+  --tr-display:  -0.021em;
+  --tr-h2:       -0.014em;
+  --tr-mono:      0.13em;
+
+  /* --- SPACE — 4px base -------------------------------------------------- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.5rem;
+  --space-6:  2rem;
+  --space-7:  3rem;
+  --space-8:  4rem;
+  --space-9:  6rem;
+  --space-10: 8rem;
+  --space-11: 12rem;
+
+  --gutter:   clamp(1.5rem, 4.4vw, 4.5rem);
+  --shell:    82.5rem;              /* 1320px */
+  --measure:  62ch;
+  --measure-display: 15ch;
+
+  /* --- SCRIMS AND OPTICAL CONSTANTS --------------------------------------
+     Two values that are optical corrections rather than spacing steps, so
+     they are named here instead of appearing raw in a rule.               */
+  --scrim-sky:    18 18 22;         /* depth for the extended wall, 0.13 max */
+  --scrim-room:   20 19 26;         /* --room in channel form, for gradients */
+  --wm-stroke:    0.7px;            /* the script's hairlines fall under one
+                                       device pixel at bar size; this returns
+                                       them without changing the weight      */
+
+  /* --- STRUCTURE --------------------------------------------------------- */
+  --bar-h:    4.5rem;
+  --hero-ar:  1.5015;               /* 1920 / 1279 — the frame's own ratio  */
+
+  /* --- TIME -------------------------------------------------------------- */
+  --dur-1:    140ms;
+  --dur-2:    240ms;
+  --dur-3:    420ms;
+  --ease:     cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 1ms; --dur-2: 1ms; --dur-3: 1ms; }
+}
