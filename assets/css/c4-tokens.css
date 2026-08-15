@@ -1,0 +1,88 @@
+/* =============================================================================
+   CONCEPT 4 — tokens.
+   Structure borrowed from the AUTOCLUB reference Alex supplied: a paper rail
+   held against a photographic ground, the model name set enormous behind the
+   car, the record on the right, the collection switching along the bottom.
+   The PALETTE is not borrowed. The reference is terracotta; Chicago Motor Cars
+   is not, and importing another brand's warmth is how a page ends up speaking
+   two identities. Ground and ink are taken from the forecourt photograph the
+   page actually stands on; the red is CMC's own.
+   ========================================================================== */
+
+:root {
+  /* ---- ground: sampled from assets/img/c3/forecourt-1920.jpg ------------- */
+  --concrete:   #C6C3BD;   /* the floor, mid value            */
+  --concrete-d: #A8A59F;   /* the floor in shadow             */
+  --wall:       #E8E6E1;   /* the lit wall                    */
+  --sky:        #9FB2C0;   /* the strip of sky, top right     */
+  --night:      #0E1114;   /* the deepest value in the frame  */
+
+  /* ---- surfaces --------------------------------------------------------- */
+  --paper:      #FBFAF8;   /* the rail                        */
+  --paper-2:    #F1EFEB;   /* insets inside the rail          */
+  --ink:        #16181A;
+  --ink-72:     rgb(22 24 26 / .72);
+  --ink-52:     rgb(22 24 26 / .52);
+  --ink-30:     rgb(22 24 26 / .30);
+  --lit:        #FFFFFF;
+  --lit-rgb:    255 255 255;
+  --lit-76:     rgb(255 255 255 / .76);
+  --lit-52:     rgb(255 255 255 / .52);
+
+  /* ---- the one accent --------------------------------------------------- */
+  --red:        #CB141D;
+  --red-lit:    #E8323B;
+
+  /* ---- rules ------------------------------------------------------------ */
+  --rule:       rgb(22 24 26 / .14);
+  --rule-2:     rgb(22 24 26 / .26);
+  --rule-lit:   rgb(255 255 255 / .28);
+
+  /* ---- type ------------------------------------------------------------- */
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --text:    'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono:    'Space Grotesk', ui-monospace, Menlo, monospace;
+
+  /* CMC is NO-SERIF. Both faces above are grotesques; there is no serif in
+     this concept and none is to be added. */
+
+  --t-poster: clamp(4.5rem, 11.4vw, 12.5rem);  /* the model name behind the car */
+  --t-ghost:  clamp(2.2rem, 5.2vw, 5.6rem);    /* the year under it             */
+  --t-d1:     clamp(2.1rem, 3.1vw, 3.05rem);   /* the model name in the rail    */
+  --t-d2:     clamp(1.5rem, 2.1vw, 2rem);
+  --t-lead:   0.9375rem;                        /* 15px                          */
+  --t-body:   0.9375rem;
+  --t-small:  0.875rem;                         /* 14px — the functional floor   */
+  /* I7: functional text has a 14px floor, and that covers navigation, labels,
+     metadata, captions, form labels and helper text — every micro-label in the
+     interface. This token was 12px and carried all of them: the nav, the make,
+     ASKING, the collection labels, the field labels, the legal line. The label
+     REGISTER does not depend on size; it survives on tracking, case and colour,
+     which is what it is doing here. Only genuinely decorative type may go under
+     the floor, and there is none on this page. */
+  --t-micro:  0.875rem;                         /* 14px, tracked, uppercase only */
+  --track:    .14em;
+  --track-w:  .22em;
+
+  /* ---- spacing ---------------------------------------------------------- */
+  --s1: .25rem;  --s2: .5rem;   --s3: .75rem;  --s4: 1rem;
+  --s5: 1.5rem;  --s6: 2rem;    --s7: 3rem;    --s8: 4rem;
+  --s9: 6rem;    --s10: 9rem;
+
+  /* ---- structure -------------------------------------------------------- */
+  --rail-w: 23.25rem;   /* 372px */
+  --bar-h:  4.75rem;
+  --gutter: clamp(1.25rem, 3vw, 3rem);
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --dur:  .52s;
+}
+
+@media (max-width: 63.999rem) {
+  :root {
+    --rail-w: 100%;
+    --bar-h: 4rem;
+    --t-poster: clamp(3.1rem, 17vw, 6.5rem);
+    --t-ghost:  clamp(1.5rem, 8vw, 3rem);
+  }
+}

@@ -1,0 +1,743 @@
+/* =============================================================================
+   CONCEPT 4 — "the floor, and one car standing on it"
+
+   One governing event owns the first screen: the forecourt photograph is the
+   room, the selected car stands in it, the paper rail holds its record, and the
+   collection runs along the bottom edge as the way through. Switching a car
+   changes the standing subject, the record, the name set behind it, the
+   specification column and the field it stands in — each car gets a ground lit
+   for it, and no two are the same light.
+
+   Composition notes are inline where a rule bit.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 400 var(--t-body)/1.6 var(--text);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 1px; }
+.on-dark :focus-visible, .scene :focus-visible { outline-color: var(--lit); }
+
+.sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: fixed; top: var(--s3); left: var(--s3); z-index: 99;
+  padding: var(--s3) var(--s4); background: var(--ink); color: var(--lit);
+  font: 500 var(--t-small)/1 var(--text); transform: translateY(-160%);
+}
+.skip:focus { transform: none; }
+
+/* =============================================================================
+   1 · THE ACT — rail and room, one screen, no scroll needed to understand it
+   ========================================================================== */
+.act {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  /* Capped, and the cap is tuned rather than guessed. Too low and the counter
+     below shows enough of itself to read as a SECOND event — at 76rem it took
+     71% of the hero's rank mass on a 3440x1440 screen, which is no longer one
+     governing event. Too high and the air band grows back into the void this
+     replaced. 82rem holds both: ownership stays above the floor to 3440x1440,
+     and the air stays between 92 and 195px from 1280x800 up. */
+  height: min(100svh, 82rem); min-height: 40rem;
+  background: var(--night);
+}
+
+/* ---- the rail ------------------------------------------------------------ */
+.rail {
+  position: relative; z-index: 4;
+  background: var(--paper);
+  display: flex; flex-direction: column;
+  padding: clamp(var(--s5), 3.4vh, var(--s6)) var(--s6) 0;
+  min-width: 0; min-height: 0;
+}
+
+.brand { display: block; flex: none; }
+.brand__mark {
+  display: block;
+  font: 700 1.3125rem/1 var(--display);
+  letter-spacing: -.02em; text-transform: uppercase;
+}
+.brand__mark em { font-style: normal; font-weight: 400; color: var(--ink-52); }
+.brand__line {
+  display: block; margin-block-start: var(--s2);
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track-w); text-transform: uppercase; color: var(--ink-52);
+}
+
+/* the record. The year sits above the name at the same optical weight the
+   reference gives it, because a collector reads the year first. */
+.rec { margin-block-start: clamp(var(--s5), 4vh, var(--s7)); flex: none; }
+.rec__year {
+  font: 400 var(--t-d2)/1 var(--display);
+  letter-spacing: -.02em; color: var(--ink-52);
+  font-variant-numeric: tabular-nums;
+}
+.rec__model {
+  margin: var(--s1) 0 0;
+  font: 700 var(--t-d1)/.98 var(--display);
+  letter-spacing: -.03em; text-transform: uppercase;
+}
+.rec__make {
+  margin-block-start: var(--s3);
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--red);
+}
+.rec__say {
+  margin-block-start: var(--s5);
+  font-size: var(--t-lead); line-height: 1.62; color: var(--ink-72);
+  max-width: 27ch;
+}
+.rec__more {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  margin-block-start: var(--s4);
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--red);
+}
+.rec__more svg { width: .5rem; height: .5rem; }
+.rec__more:hover { color: var(--ink); }
+
+/* the small standing thumbnail with its two arrows — the reference's colour
+   picker becomes the collection stepper, because CMC sells the car in front of
+   you, not a configuration of it */
+.step {
+  margin-block-start: clamp(var(--s4), 2.6vh, var(--s6));
+  display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem;
+  align-items: center; gap: var(--s2); flex: none;
+}
+.step__btn {
+  width: 1.5rem; height: 1.5rem; display: grid; place-items: center;
+  color: var(--ink-30); transition: color .2s var(--ease);
+}
+.step__btn:hover { color: var(--ink); }
+.step__btn svg { width: .5rem; height: .875rem; }
+.step__car { position: relative; height: clamp(3.75rem, 8vh, 5.5rem); }
+.step__car img {
+  position: absolute; inset: 0; margin: auto;
+  max-height: 100%; width: auto; object-fit: contain;
+  opacity: 0; transition: opacity .34s var(--ease);
+}
+.step__car img.is-on { opacity: 1; }
+
+.avail {
+  margin-block-start: var(--s4); flex: none;
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3);
+  padding-block-start: var(--s3);
+  border-block-start: 1px solid var(--rule);
+}
+.avail__k {
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-52);
+}
+.avail__v { font: 500 var(--t-small)/1 var(--mono); }
+
+/* two actions, ranked: one is the sale, one is the visit */
+.acts {
+  margin-block-start: clamp(var(--s4), 2.4vh, var(--s5)); flex: none;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s3);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.875rem; padding-inline: var(--s4);
+  font: 600 var(--t-small)/1 var(--text);
+  letter-spacing: .05em; text-transform: uppercase; text-align: center;
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.btn--go { background: var(--red); color: var(--lit); }
+.btn--go:hover { background: var(--ink); }
+.btn--alt { border: 1px solid var(--ink); color: var(--ink); }
+.btn--alt:hover { background: var(--ink); color: var(--lit); }
+
+.fine {
+  margin-block-start: var(--s4); flex: none;
+  font-size: var(--t-micro); line-height: 1.5; color: var(--ink-52);
+}
+
+/* the floor, at the foot of the rail — the reference's video card, and here it
+   is the one place the whole collection is shown as a place rather than a list */
+/* `margin-top: auto` used to push this card to the foot of the rail, which does
+   not distribute the leftover height — it dumps it into one gap above, measured
+   at 344px on a tall screen. The card GROWS into the slack instead, so the
+   photograph of the floor absorbs the air and the rail stays composed. */
+.floor {
+  margin: clamp(var(--s4), 2.4vh, var(--s5)) calc(var(--s6) * -1) 0;
+  position: relative; display: flex; flex-direction: column;
+  flex: 1 1 auto; min-height: 6.5rem; max-height: 20rem;
+  background: var(--ink); color: var(--lit);
+}
+.floor__img { display: block; position: relative; flex: 1 1 auto; min-height: 3.25rem; overflow: hidden; }
+.floor__img img { width: 100%; height: 100%; object-fit: cover; }
+.floor__bar {
+  display: flex; align-items: center; gap: var(--s3);
+  padding: var(--s3) var(--s6);
+}
+.floor__play {
+  width: 1.75rem; height: 1.75rem; flex: none; border-radius: 50%;
+  border: 1px solid var(--lit-52); display: grid; place-items: center;
+}
+.floor__play svg { width: .5rem; height: .5rem; margin-left: .0625rem; }
+.floor__t {
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase;
+}
+.floor:hover .floor__play { border-color: var(--lit); background: var(--red); }
+
+/* =============================================================================
+   2 · THE ROOM — the photograph, and everything standing on it
+   ========================================================================== */
+.scene {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0; min-height: 0;
+  background: var(--night);
+}
+
+/* The room is a real showroom photograph, and it is thrown OUT OF FOCUS on
+   purpose. Not decoration: the frame already contains three cars, and a sharp
+   background car beside a sharp foreground car is two subjects, not one. Depth of
+   field is how a photographer would have solved it in the room, so it is how it
+   is solved here — the room recedes, the standing car is the only thing in
+   focus, and A1's single governing event survives. */
+.scene__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+/* ---- the drawn ground ---------------------------------------------------
+   Every field is built from off-centre elliptical blooms, deliberately UNEVEN:
+   different aspect ratios, different sizes, several anchored past the edge of
+   the frame so no bloom shows its own centre and nothing lands on a symmetry.
+   A field of concentric even circles reads as a button; this has to read as a
+   room with light falling through it.
+
+   Layer order in each stack, top to bottom:
+     1 · the key light, high and off to one side
+     2 · a counter-bloom low on the opposite side
+     3 · a wide floor wash under the car
+     4 · a deep corner that swallows the far side
+     5 · the body of the dark, itself off-centre
+     6 · the flat base
+   ------------------------------------------------------------------------ */
+.ground {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity .6s var(--ease);
+}
+.ground.is-on { opacity: 1; }
+
+/* 1 · COLD STEEL — for the silver Regera. Light rakes from the upper right,
+      the floor stays cool, the left corner goes to graphite. */
+.ground--1 {
+  background:
+    radial-gradient(30% 20% at 74% 26%,  rgb(206 224 240 / .30), rgb(206 224 240 / 0) 62%),
+    radial-gradient(68% 46% at 88% 10%,  rgb(126 158 186 / .46), rgb(126 158 186 / 0) 74%),
+    radial-gradient(22% 64% at 4% 46%,   rgb(76 100 124 / .40),  rgb(76 100 124 / 0) 72%),
+    radial-gradient(110% 26% at 38% 106%,rgb(178 198 216 / .34), rgb(178 198 216 / 0) 64%),
+    radial-gradient(44% 40% at 58% 62%,  rgb(24 34 46 / .50),    rgb(24 34 46 / 0) 78%),
+    radial-gradient(40% 72% at 108% 84%, rgb(6 9 13 / .88),      rgb(6 9 13 / 0) 76%),
+    linear-gradient(#0a0d11, #0a0d11);
+}
+
+/* 2 · WARM BRONZE — for the blue Aventador. The complement of the car, so the
+      blue reads as the only cold thing in the frame. */
+.ground--2 {
+  background:
+    radial-gradient(26% 18% at 22% 20%,  rgb(255 196 132 / .34), rgb(255 196 132 / 0) 62%),
+    radial-gradient(56% 50% at 10% 8%,   rgb(198 122 58 / .46),  rgb(198 122 58 / 0) 74%),
+    radial-gradient(34% 30% at 98% 40%,  rgb(168 70 38 / .44),   rgb(168 70 38 / 0) 76%),
+    radial-gradient(116% 24% at 62% 106%,rgb(226 176 122 / .32), rgb(226 176 122 / 0) 62%),
+    radial-gradient(40% 44% at 46% 58%,  rgb(30 20 14 / .52),    rgb(30 20 14 / 0) 78%),
+    radial-gradient(46% 76% at -10% 88%, rgb(10 7 5 / .90),      rgb(10 7 5 / 0) 74%),
+    linear-gradient(#0c0a08, #0c0a08);
+}
+
+/* 3 · DEEP TEAL — for the green 812. One gold bloom low, where the wheels are. */
+.ground--3 {
+  background:
+    radial-gradient(24% 16% at 84% 30%,  rgb(148 230 224 / .28), rgb(148 230 224 / 0) 60%),
+    radial-gradient(58% 52% at 96% 18%,  rgb(46 148 146 / .44),  rgb(46 148 146 / 0) 74%),
+    radial-gradient(30% 24% at 18% 72%,  rgb(214 168 84 / .38),  rgb(214 168 84 / 0) 70%),
+    radial-gradient(104% 26% at 46% 106%,rgb(126 186 180 / .30), rgb(126 186 180 / 0) 62%),
+    radial-gradient(42% 42% at 60% 56%,  rgb(6 22 24 / .52),     rgb(6 22 24 / 0) 78%),
+    radial-gradient(44% 74% at 106% 90%, rgb(4 10 11 / .90),     rgb(4 10 11 / 0) 74%),
+    linear-gradient(#070d0e, #070d0e);
+}
+
+/* 4 · BLUE ASH — for the red GT2 RS. Nothing warm in the ground, so the car
+      carries the only red on the screen and the accent stays singular. */
+.ground--4 {
+  background:
+    radial-gradient(28% 18% at 16% 26%,  rgb(178 200 236 / .30), rgb(178 200 236 / 0) 60%),
+    radial-gradient(62% 48% at 4% 12%,   rgb(84 112 158 / .46),  rgb(84 112 158 / 0) 74%),
+    radial-gradient(32% 34% at 100% 62%, rgb(48 66 100 / .46),   rgb(48 66 100 / 0) 76%),
+    radial-gradient(100% 26% at 56% 106%,rgb(150 168 198 / .30), rgb(150 168 198 / 0) 62%),
+    radial-gradient(44% 44% at 52% 60%,  rgb(10 13 20 / .52),    rgb(10 13 20 / 0) 78%),
+    radial-gradient(42% 74% at -8% 92%,  rgb(4 6 10 / .90),      rgb(4 6 10 / 0) 74%),
+    linear-gradient(#080a0e, #080a0e);
+}
+
+/* Grain. Six overlapping gradients on a near-black ground band badly on an
+   8-bit panel; a little noise breaks the steps and costs one inline SVG. */
+.grain {
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: .055; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* the grading — light pulled to the floor where the car stands, everything
+   else taken down so white type has a ground to sit on */
+.scene::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    /* the record column's ground, edge-free because it is painted at scene scale */
+    radial-gradient(34% 44% at 94% 68%, rgb(9 11 13 / .84) 0%, rgb(9 11 13 / .46) 46%, rgb(9 11 13 / 0) 100%),
+    /* a ground for the bar — lighter now: the field below carries its own
+       structure, and the old values were flattening it back out */
+    linear-gradient(to bottom, rgb(9 11 13 / .52) 0%, rgb(9 11 13 / .12) 16%, rgb(9 11 13 / 0) 30%),
+    /* a ground for the collection */
+    linear-gradient(to top,    rgb(9 11 13 / .72) 0%, rgb(9 11 13 / .18) 20%, rgb(9 11 13 / 0) 42%),
+    /* The right edge was taken down to 72%, and that is what emptied the upper
+       right — the darkening was doing work the composition should do. Released
+       here; the record column carries its own scrim instead. */
+    linear-gradient(to left,   rgb(9 11 13 / .30) 0%, rgb(9 11 13 / 0) 28%);
+}
+
+/* ---- the bar ------------------------------------------------------------- */
+.bar {
+  grid-row: 1; position: relative; z-index: 5;
+  min-height: var(--bar-h);
+  display: flex; align-items: center; gap: var(--s6);
+  padding-inline: var(--gutter);
+  color: var(--lit);
+}
+.bar__burger { display: grid; gap: .3125rem; padding: var(--s2); margin-inline-start: calc(var(--s2) * -1); }
+.bar__burger i { display: block; width: 1.125rem; height: 1.5px; background: currentColor; }
+/* the rail carries the brand on desktop; on mobile the rail is below the room,
+   so the bar carries it instead */
+.bar__brand { display: none; font: 700 1rem/1 var(--display); letter-spacing: -.02em; text-transform: uppercase; }
+.bar__brand em { font-style: normal; font-weight: 400; color: var(--lit-52); }
+/* at the I7 floor these labels are wide enough to wrap the bar onto two lines,
+   which is how a masthead stops being a masthead — so they never break */
+.bar__nav { display: flex; gap: clamp(var(--s4), 1.7vw, var(--s6)); min-width: 0; }
+.bar__nav a {
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; white-space: nowrap;
+  padding-block: var(--s2);
+  border-block-end: 1px solid transparent;
+}
+.bar__nav a:hover, .bar__nav a[aria-current] { border-block-end-color: var(--red); }
+.bar__end { margin-inline-start: auto; display: flex; align-items: center; gap: var(--s5); }
+.bar__where {
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--lit-76);
+  white-space: nowrap;
+}
+/* the bar keeps the navigation before the number: below this the number is
+   still one tap away in the counter and the footer, the navigation is not */
+@media (max-width: 103rem) { .bar__where { display: none; } }
+.bar__where b { color: var(--lit); font-weight: 500; }
+.bar__search { display: grid; place-items: center; padding: var(--s2); }
+.bar__search svg { width: 1rem; height: 1rem; }
+
+/* ---- the middle: the name, the car, the specification ------------------- */
+/* TWO PROPORTIONAL BANDS, NOT ABSOLUTE PLACEMENT.
+   The scarce resource on this screen is HEIGHT. Placing the masses against the
+   frame in percentages of WIDTH meant a tall viewport put all of its extra
+   height into one black hole above the name — measured at 283px on a 900-tall
+   screen and 494px on a 1300-tall one. The air band is now a proportional row,
+   so extra height is distributed into the composition rather than dumped at
+   the top. */
+.room {
+  grid-row: 2; position: relative; min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(10rem, 13vw, 12.5rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: clamp(var(--s4), 2vw, var(--s6));
+  padding: 0 var(--gutter) clamp(var(--s3), 2.2vh, var(--s5));
+  /* the measure the composition was drawn at — past it the car and the record
+     column drift apart and the car reads as lost rather than placed */
+  width: 100%; max-width: 86rem; margin-inline: auto;
+}
+
+/* the name, set behind the car. Sized against BOTH axes: it used to cap at a
+   fixed rem while the car kept growing, and the ratio between them slid from
+   4.8x to 8.1x across viewports — the two stopped reading as one composition. */
+.poster {
+  grid-column: 1; grid-row: 1; align-self: center; justify-self: start;
+  z-index: 0; pointer-events: none; user-select: none;
+  margin-block-end: -3%;
+}
+.poster__name {
+  margin: 0; color: var(--lit);
+  font: 700 calc(min(12.6vw, 22svh) * var(--fit, 1))/.82 var(--display);
+  letter-spacing: -.045em; text-transform: uppercase;
+  text-shadow: 0 .0625rem 4rem rgb(9 11 13 / .5);
+}
+.poster__year {
+  margin: 0; margin-block-start: -.06em; margin-inline-start: .06em;
+  font: 400 min(5.2vw, 9.4svh)/1 var(--display);
+  letter-spacing: .01em; color: rgb(255 255 255 / .40);
+  font-variant-numeric: tabular-nums;
+}
+
+/* the standing car. Sized by HEIGHT so it grows with the band it stands in and
+   is capped by the column it must not run into — C22: the room is the scene,
+   the car is not enlarged to fill it, and the clearance to the record column
+   and to the floor are the composition. */
+.stand {
+  grid-column: 1; grid-row: 2; z-index: 2;
+  justify-self: center; width: 100%;
+  position: relative; display: grid; place-items: end center;
+}
+/* ONE contact pool, drawn, for all four cars. The cut-outs carry baked shadows
+   from four different studio shoots — on a white sweep they read alike, on a
+   dark floor they do not, and three of the four looked like they were hovering.
+   A single drawn ellipse anchors every car to the same floor and swallows the
+   differences between the shoots. */
+.stand::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; bottom: -1.5%; transform: translateX(-50%);
+  width: 82%; height: clamp(2.25rem, 5.5vh, 4.25rem);
+  background: radial-gradient(ellipse at 50% 50%,
+    rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .34) 38%, rgb(0 0 0 / 0) 72%);
+}
+/* Bounded on BOTH axes and by the asset's own resolution. On a narrow screen
+   the column governs; on a tall one the band governs; past the cut-out's
+   intrinsic width nothing governs, because upscaling a 1400px cut-out only
+   makes it soft. `height: 100%` was tried first and does not resolve against a
+   grid area here — the image overflowed its band by 205px at 2560. */
+.stand img {
+  grid-area: 1 / 1;
+  width: auto; height: auto;
+  max-width: 100%; max-height: clamp(8rem, 36svh, 25rem);
+  opacity: 0; transform: translateY(.5rem);
+  transition: opacity .46s var(--ease), transform .46s var(--ease);
+}
+.stand img.is-on { opacity: 1; transform: none; }
+
+/* carried by the rail on desktop; see the mobile block */
+.room__act { display: none; }
+
+/* the specification, beside the car rather than floating at half height — it
+   is a caption to the subject, so it tracks the subject. */
+.spec {
+  grid-column: 2; grid-row: 1 / -1; align-self: end; z-index: 3;
+  position: relative; margin-block-end: 6%;
+  color: var(--lit);
+}
+/* Its ground is painted into the scene's own grading, not onto this element:
+   a scrim on the box showed its own rectangle, because a radial gradient that
+   has not reached zero by the edge of its box leaves a hard edge there. */
+.spec__h {
+  margin: 0;
+  font: 700 1.125rem/1 var(--display);
+  letter-spacing: .01em; text-transform: uppercase;
+}
+.spec__sub {
+  margin-block-start: var(--s2);
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--red-lit);
+}
+.spec__list { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; gap: var(--s3); }
+.spec__list li {
+  position: relative; padding-inline-start: var(--s4);
+  font-size: var(--t-small); line-height: 1.45; color: var(--lit-76);
+}
+.spec__list li::before {
+  content: ""; position: absolute; left: 0; top: .5em;
+  width: .25rem; height: .25rem; background: var(--red-lit);
+}
+
+/* ---- the collection, along the bottom ----------------------------------- */
+.coll {
+  grid-row: 3; position: relative; z-index: 4;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end; gap: var(--s6);
+  padding: 0 var(--gutter) clamp(var(--s5), 4vh, var(--s7));
+  width: 100%; max-width: 86rem; margin-inline: auto;   /* aligned to the room */
+}
+/* The row scrolls on its own axis at every size, not only on a phone. At 14px
+   — the I7 floor the labels now sit at — four names stop fitting a 1024 screen,
+   and a clipped fourth car is worse than a scrolled one. It is a horizontal
+   scroller inside a vertical page, so it traps nothing. */
+.coll__set {
+  display: flex; align-items: flex-end; gap: clamp(var(--s4), 2.6vw, var(--s7));
+  list-style: none; margin: 0; padding: 0;
+  overflow-x: auto; overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.coll__set::-webkit-scrollbar { display: none; }
+.pick { scroll-snap-align: start; }
+/* the units are deliberately NOT equal: each is the width its own car is, so
+   the row reads as four cars rather than four slots */
+.pick { display: block; text-align: left; color: var(--lit); padding-block-end: var(--s2); }
+.pick__car { height: clamp(2.5rem, 5.2vh, 3.75rem); display: flex; align-items: flex-end; }
+.pick__car img {
+  height: 100%; width: auto; object-fit: contain;
+  opacity: .58; filter: saturate(.5);
+  transition: opacity .26s var(--ease), filter .26s var(--ease), transform .26s var(--ease);
+}
+.pick:hover .pick__car img { opacity: .9; filter: none; transform: translateY(-.1875rem); }
+.pick__t {
+  margin-block-start: var(--s3);
+  display: flex; align-items: baseline; gap: var(--s2);
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--lit-76);
+  white-space: nowrap;
+}
+.pick__n { color: var(--red-lit); }
+.pick[aria-current="true"] .pick__car img { opacity: 1; filter: none; }
+.pick[aria-current="true"] .pick__t { color: var(--lit); }
+.pick[aria-current="true"] .pick__t::after {
+  content: ""; position: absolute; inset-block-end: -.5rem; inset-inline-start: 0;
+  width: 1.75rem; height: 2px; background: var(--red);
+}
+.pick__t { position: relative; }
+
+.coll__more {
+  display: grid; gap: var(--s1); padding-block-end: var(--s2);
+  font: 500 var(--t-micro)/1.5 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--lit-76);
+}
+.coll__more b { color: var(--lit); font-weight: 500; display: flex; gap: var(--s2); align-items: center; }
+.coll__more svg { width: .5rem; height: .5rem; }
+.coll__more:hover b { color: var(--red-lit); }
+
+/* the edge marks — social and the scroll cue, exactly where the reference puts
+   them, because they belong to the frame rather than to the composition */
+.edge {
+  position: absolute; z-index: 5; right: calc(var(--gutter) * .3);
+  top: 50%; transform: translateY(-50%);
+  display: grid; gap: var(--s5); color: var(--lit-76);
+}
+.edge a:hover { color: var(--lit); }
+.edge svg { width: 1rem; height: 1rem; }
+
+.cue {
+  position: absolute; z-index: 5; left: 50%; transform: translateX(-50%);
+  bottom: clamp(var(--s3), 1.6vh, var(--s4));
+  width: 1.125rem; height: 1.75rem; border: 1px solid var(--lit-52); border-radius: .625rem;
+}
+.cue::after {
+  content: ""; position: absolute; left: 50%; top: .3125rem; width: 2px; height: .375rem;
+  margin-left: -1px; background: var(--lit); animation: cue 1.9s var(--ease) infinite;
+}
+@keyframes cue { 0%, 100% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 70% { opacity: 0; transform: translateY(.4375rem); } }
+
+/* =============================================================================
+   3 · THE COUNTER — the second screen, and it is a desk, not a row of cards.
+   One wide panel for the task most visitors came for, and three destinations
+   stacked beside it at three different weights.
+   ========================================================================== */
+.counter {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(var(--s6), 4vw, var(--s9));
+  padding: clamp(var(--s8), 9vh, var(--s10)) var(--gutter);
+  background: var(--paper); color: var(--ink);
+}
+.find__k {
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-52);
+}
+.find__h {
+  margin: var(--s4) 0 0;
+  font: 700 var(--t-d1)/1.02 var(--display);
+  letter-spacing: -.03em; text-transform: uppercase; max-width: 16ch;
+}
+.find__form {
+  margin-block-start: var(--s6);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--s3);
+  align-items: end;
+}
+.field { display: grid; gap: var(--s2); min-width: 0; }
+.field label {
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-52);
+}
+.field select, .field input {
+  font: 400 var(--t-small)/1 var(--text); color: var(--ink);
+  padding: var(--s3) 0; background: none;
+  border: 0; border-block-end: 1px solid var(--rule-2);
+  min-height: 2.75rem; width: 100%;
+}
+.find__note {
+  margin-block-start: var(--s5);
+  font-size: var(--t-micro); color: var(--ink-52);
+}
+
+.dests { display: grid; align-content: start; gap: 0; border-block-start: 1px solid var(--rule); }
+.dest {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--s4);
+  padding-block: var(--s5); border-block-end: 1px solid var(--rule);
+}
+/* three destinations, three weights — the one that earns CMC money is largest */
+.dest--1 { padding-block: var(--s6) var(--s5); }
+.dest__h { margin: 0; font: 700 1.25rem/1.1 var(--display); letter-spacing: -.02em; text-transform: uppercase; }
+.dest--1 .dest__h { font-size: 1.75rem; }
+.dest__s { margin: var(--s2) 0 0; font-size: var(--t-small); color: var(--ink-72); max-width: 34ch; }
+.dest__go { font: 500 var(--t-micro)/1 var(--mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--red); white-space: nowrap; }
+.dest:hover .dest__h { color: var(--red); }
+
+/* =============================================================================
+   4 · THE FOOT
+   ========================================================================== */
+.foot {
+  background: var(--night); color: var(--lit);
+  padding: clamp(var(--s7), 7vh, var(--s9)) var(--gutter) var(--s6);
+  display: grid; gap: var(--s7);
+}
+.foot__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6); align-items: start; }
+.foot__mark { font: 700 1.25rem/1 var(--display); letter-spacing: -.018em; text-transform: uppercase; }
+.foot__mark em { font-style: normal; font-weight: 400; color: var(--lit-52); }
+.foot__say { margin: var(--s4) 0 0; font-size: var(--t-small); color: var(--lit-76); max-width: 40ch; }
+.foot__where { display: flex; flex-wrap: wrap; gap: var(--s6); }
+.foot__where div { display: grid; gap: var(--s2); }
+.foot__where dt {
+  font: 500 var(--t-micro)/1 var(--mono);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--lit-52);
+}
+.foot__where dd { margin: 0; font-size: var(--t-small); }
+.foot__end {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4);
+  padding-block-start: var(--s5); border-block-start: 1px solid var(--rule-lit);
+  font-size: var(--t-micro); color: var(--lit-52);
+}
+.foot__end a:hover { color: var(--lit); }
+
+/* =============================================================================
+   REDUCED MOTION — an authored alternative, not a disabled one. The switch
+   still reads: the outgoing car is simply replaced instead of settling in.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .stand img { transition: opacity .001s; transform: none; }
+  .stand img.is-on { transform: none; }
+  .cue::after { animation: none; opacity: .9; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* =============================================================================
+   MOBILE — authored separately. The rail becomes the opening page, the room
+   becomes a photograph beneath it, and the collection scrolls on its own axis.
+   Nothing here is a squeezed desktop.
+   ========================================================================== */
+@media (max-width: 63.999rem) {
+  /* the desktop screen is one fixed frame; mobile is a page. Forcing 100svh
+     here is what stacks the rail on top of the room. */
+  .act { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
+
+  /* the room comes first on a phone. Alex's confirmed default is a full-screen
+     SCENE, and a white record card is not one — so the order is reversed and
+     the rail becomes the page that follows the room rather than precedes it. */
+  .scene { order: 1; }
+  .rail   { order: 2; }
+
+  .rail { padding: var(--s6) var(--gutter) 0; }
+  .rail .brand { display: none; }   /* the bar carries it above */
+  .rec { margin-block-start: var(--s6); }
+  .rec__say { max-width: none; }
+  .acts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .floor { margin-inline: calc(var(--gutter) * -1); margin-block-start: var(--s6); }
+  .floor__bar { padding-inline: var(--gutter); }
+
+  .scene { min-height: 0; grid-template-rows: auto auto auto auto; }
+
+  .bar { gap: var(--s4); }
+  .bar__nav, .bar__where { display: none; }
+  .bar__brand { display: block; }
+  .bar__end { gap: var(--s3); }
+
+  /* mobile is composed, not squeezed. Nothing floats over anything: the name
+     is set on the dark ground, the car stands beneath it at full width, and the
+     specification follows. Three masses in a column, in that order, because
+     that is the order they are read in on a phone. */
+  /* The desktop room is two columns and two proportional bands. On a phone it
+     is one column and three stacked masses, and every desktop placement has to
+     be undone explicitly — leaving grid-column:2 on the record column is what
+     wedged it into a 40%-wide strip beside the car. */
+  .room {
+    position: static; display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: start; gap: var(--s4);
+    max-width: none; margin-inline: 0;
+    padding: var(--s5) 0 var(--s4);
+  }
+  .poster {
+    grid-column: 1; grid-row: 1;
+    align-self: start; justify-self: start;
+    position: static; margin-block-end: 0; padding-inline: var(--gutter);
+  }
+  /* the name is sized off the WIDTH here — 20svh on a tall phone would set it
+     at 173px and run it off both edges */
+  .poster__name { font-size: calc(min(19vw, 15svh) * var(--fit, 1)); }
+  .poster__year { font-size: min(9.5vw, 7.5svh); color: rgb(255 255 255 / .34); }
+
+  .stand {
+    grid-column: 1; grid-row: 2;
+    position: static; width: auto; justify-self: stretch;
+    padding-inline: var(--gutter); place-items: end center;
+  }
+  .stand img { grid-area: 1 / 1; max-height: 26svh; }
+
+  .spec {
+    grid-column: 1; grid-row: 3;
+    position: static; transform: none; width: auto;
+    align-self: start; margin: 0 var(--gutter);
+    padding-block-start: var(--s4);
+    border-block-start: 1px solid var(--rule-lit);
+  }
+  .spec__list { gap: var(--s3); margin-block-start: var(--s4); }
+
+  /* the vehicle's own action, on the first screen where the car is */
+  .room__act {
+    display: grid; grid-column: 1; grid-row: 4;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s3);
+    margin: 0 var(--gutter);
+  }
+  .btn--ghost { border: 1px solid var(--rule-lit); color: var(--lit); }
+  .btn--ghost:hover { background: var(--lit); color: var(--ink); border-color: var(--lit); }
+
+  /* the collection bleeds to both edges so the last car can be scrolled to */
+  .coll {
+    grid-template-columns: minmax(0, 1fr); gap: var(--s4);
+    padding-inline: 0; padding-block-end: var(--s5);
+  }
+  .coll__set { padding-inline: var(--gutter); }
+  .coll__more { padding-inline: var(--gutter); }
+  .coll__set {
+    overflow-x: auto; overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory; padding-block-end: var(--s2);
+    scrollbar-width: none;
+  }
+  .coll__set::-webkit-scrollbar { display: none; }
+  .pick { scroll-snap-align: start; }
+  .coll__more { justify-self: start; }
+
+  .edge, .cue { display: none; }
+
+  .counter { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+  .find__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .find__form .btn { grid-column: 1 / -1; }
+
+  .foot__top { grid-template-columns: minmax(0, 1fr); }
+  .foot__where { gap: var(--s5); }
+}
+
+@media (max-width: 26.5rem) {
+  .find__form { grid-template-columns: minmax(0, 1fr); }
+  .acts { grid-template-columns: minmax(0, 1fr); }
+}

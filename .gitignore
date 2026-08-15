@@ -1,2 +1,9 @@
+# Клон design_dna живёт в собственном репозитории — сюда не едет
+design_dna/
+
 .DS_Store
 .playwright-mcp/
+node_modules/
+
+# редакторские настройки
+.vscode/

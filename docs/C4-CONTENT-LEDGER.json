@@ -1,0 +1,80 @@
+{
+  "concept": "index4.html",
+  "build": { "private": true, "note": "Evaluation build. Not production-cleared." },
+  "principle": "Every claim-shaped string in the rendered page maps to an entry here. Coverage, not validity — a claim nobody recorded fails the same as one recorded falsely. This concept carries no prices, no durations, no guarantees, no fee or commission claims, no delivery promises and no superlatives, because none of them could be sourced.",
+  "deliberatelyAbsent": [
+    "asking prices — the rail says 'Price on request' rather than a figure, because no current price list was available to source from",
+    "inventory counts — no dated count was available, so none is shown",
+    "same-day / no-fee / no-commission / zero-risk / guarantee claims — commercial promises the client has not stated",
+    "warranty benefits — the page names warranty as a destination and states that terms are shown on the vehicle's own page, which is not itself a benefit claim",
+    "superlatives"
+  ],
+  "claims": [
+    {
+      "id": "phone-01",
+      "claim": "630 221 1800",
+      "status": "verified",
+      "source": "chicagomotorcars.com home page, captured in the CMC project reference set",
+      "sourceType": "client-site-capture",
+      "appearsAt": [".bar__where", ".find__note", ".foot__where"]
+    },
+    {
+      "id": "year-2021",
+      "claim": "2021",
+      "status": "verified",
+      "source": "vehicle records in the CMC project asset set (cut-out filenames and inventory stills)",
+      "sourceType": "client-data",
+      "appearsAt": [".rec__year", ".poster__year"]
+    },
+    {
+      "id": "since-2003",
+      "claim": "Exotic, luxury and collector vehicles since 2003. Bought, sold, financed, warrantied and serviced under our own roof.",
+      "status": "verified",
+      "source": "chicagomotorcars.com home page, captured in the CMC project reference set",
+      "sourceType": "client-site-capture",
+      "appearsAt": [".foot__say"]
+    },
+    {
+      "id": "model-812",
+      "claim": "812 GTS",
+      "status": "verified",
+      "source": "client-supplied cut-out asset cutout-ferrari-812-gts.png — a model designation, not a quantity",
+      "sourceType": "client-data",
+      "appearsAt": [".pick__t", ".rec__model"]
+    },
+    {
+      "id": "model-911",
+      "claim": "911 GT2 RS",
+      "status": "verified",
+      "source": "client-supplied cut-out asset cutout-porsche-gt2rs.png — a model designation, not a quantity",
+      "sourceType": "client-data",
+      "appearsAt": [".pick__t", ".rec__model"]
+    },
+    {
+      "id": "locations-04",
+      "claim": "West Chicago and Naperville in Illinois, Rock Hill in South Carolina, Tonganoxie in Kansas.",
+      "status": "verified",
+      "source": "chicagomotorcars.com locations, captured in the CMC project reference set",
+      "sourceType": "client-site-capture",
+      "appearsAt": [".dest__s", ".foot__where"]
+    },
+    {
+      "id": "spec-sheets",
+      "claim": "Vehicle specification lists — engine layout, transmission, body and seating",
+      "status": "verified",
+      "source": "manufacturer published specifications for each model; stated on the page as such in the rail's fine print",
+      "sourceType": "manufacturer-published",
+      "appearsAt": [".spec__list"]
+    },
+    {
+      "id": "room-photo",
+      "claim": "The showroom photograph used as the ground",
+      "status": "provenance-pending",
+      "safeForPrivate": true,
+      "source": "CMC project asset set, assets/img/backgrounds/cmc-mclaren-showroom-1905.jpg — client folder, origin not separately confirmed",
+      "sourceType": "client-supplied-media",
+      "appearsAt": [".scene__media"],
+      "note": "Cleared for this private evaluation build only. Must be confirmed before any public build."
+    }
+  ]
+}
